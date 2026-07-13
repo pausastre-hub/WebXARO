@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xaro Pinto | Inmobiliaria en Pego y la Marina Alta</title>
+    <meta name="description" content="Encuentra tu hogar ideal en Pego, Monte Pego y la Marina Alta. Xaro Pinto, tu asesora inmobiliaria de confianza, te ayuda a comprar, vender o alquilar tu casa con un trato cercano y profesional.">
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo-link" id="logo-nav">
+                <img src="assets/logo.png" alt="Xaro Pinto Inmobiliaria" class="logo-img">
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="#inicio" class="nav-link active" data-i18n="nav.inicio">Inicio</a></li>
+                    <li><a href="propiedades.html" class="nav-link" data-i18n="nav.propiedades">Propiedades</a></li>
+                    <li><a href="#quienes-somos" class="nav-link" data-i18n="nav.conocenos">Conócenos</a></li>
+                    <li><a href="#servicios" class="nav-link" data-i18n="nav.servicios">Servicios</a></li>
+                    <li><a href="galeria.html" class="nav-link">Galería</a></li>
+                    <li><a href="contacto.html" class="nav-link nav-btn-mobile" data-i18n="nav.contactar">Contactar</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="lang-switcher">
+                    <button class="lang-toggle active" data-lang="es" onclick="i18n.switchLang('es')">ES</button>
+                    <span class="lang-sep">|</span>
+                    <button class="lang-toggle" data-lang="en" onclick="i18n.switchLang('en')">EN</button>
+                </div>
+                <a href="contacto.html" class="btn btn-secondary nav-btn-desktop" data-i18n="nav.contactar">Contactar</a>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" data-i18n-aria="aria.menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section with Parallax Image Background -->
+        <section id="inicio" class="hero-section hero-image-bg">
+            <div class="hero-image-wrapper-bg">
+                <div class="hero-bg-img" style="background-image: url('assets/villa_monte_pego.png');"></div>
+                <div class="hero-video-overlay"></div>
+            </div>
+            <div class="hero-container hero-video-content">
+                
+                <!-- Text & Key Animation Column (Right) -->
+                <div class="hero-text-content hero-full">
+                    <span class="hero-subtitle animate-on-load" data-delay="1" data-i18n="hero.subtitle">Xaro Pinto &mdash; Inmobiliaria</span>
+                    <h1 class="hero-title animate-on-load" data-delay="2" data-i18n="hero.title">El mejor hogar te está esperando. <span data-i18n="hero.title_span">En la Marina Alta.</span></h1>
+                    <p class="hero-lead animate-on-load" data-delay="3" data-i18n="hero.lead">
+                        Te ayudamos a comprar, vender o alquilar con la confianza de quien conoce cada rincón de esta tierra.
+                    </p>
+                    
+                    <div class="hero-actions animate-on-load" data-delay="4">
+                        <a href="propiedades.html" class="btn btn-primary" data-i18n="hero.cta_propiedades">Ver Todas las Propiedades</a>
+                        <a href="#quienes-somos" class="btn btn-outline" data-i18n="hero.cta_xaro">Conocer a Xaro</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Featured Properties Section -->
+        <section id="propiedades" class="properties-section section-padding scroll-animate" data-animate="fade-up">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-tag" data-i18n="propiedades.tag">Nuestras Propiedades</span>
+                        <h2 class="section-title" data-i18n="propiedades.title">Inmuebles Destacados</h2>
+                    </div>
+
+                </div>
+
+                <!-- Custom Minimalist Property Cards -->
+                <div class="properties-grid" id="properties-grid">
+                    <!-- Property 2: Ref. 7450 - Apartamento en Pego -->
+                    <div class="property-card" data-category="apartment">
+                        <div class="property-image-container">
+                            <div class="property-card-vector vector-apartment">
+                                <i class="fa-solid fa-building card-vector-icon"></i>
+                                <span class="vector-caption">Luz y Ubicación</span>
+                            </div>
+                            <span class="property-badge badge-new" data-i18n="propiedades.badge_new">A estrenar</span>
+                            <span class="property-status status-sale" data-i18n="propiedades.status_sale">En Venta</span>
+                        </div>
+                        <div class="property-info">
+                            <span class="property-location">Casco Urbano, Pego</span>
+                            <h3 class="property-title" data-i18n="propiedad_7450_title">Apartamento Vista Mar y Rentabilidad</h3>
+                            <p class="property-desc" data-i18n="propiedad_7450_desc">Precioso apartamento muy luminoso con amplias terrazas, vistas despejadas y un excelente potencial de rentabilidad real.</p>
+                            <div class="property-specs">
+                                <span>3 Hab</span>
+                                <span>·</span>
+                                <span>2 Baños</span>
+                                <span>·</span>
+                                <span>104 m²</span>
+                            </div>
+                            <div class="property-footer">
+                                <div class="property-price-container">
+                                    <span class="property-price">263.000 €</span>
+                                </div>
+                                <span class="property-ref">Ref. 7450</span>
+                            </div>
+                            <div class="property-card-actions">
+                                <a href="contacto.html" class="btn btn-secondary btn-full btn-card-action" data-i18n="propiedades.cta">Me interesa</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property 5: Ref. 7591 - Ático en Pego -->
+                    <div class="property-card" data-category="penthouse">
+                        <div class="property-image-container">
+                            <div class="property-card-vector vector-penthouse">
+                                <i class="fa-solid fa-cloud-sun card-vector-icon"></i>
+                                <span class="vector-caption">Vistas 360º al Mar</span>
+                            </div>
+                            <span class="property-badge badge-new" data-i18n="propiedades.badge_new">A estrenar</span>
+                            <span class="property-status status-sale" data-i18n="propiedades.status_sale">En Venta</span>
+                        </div>
+                        <div class="property-info">
+                            <span class="property-location">Pego Centro</span>
+                            <h3 class="property-title" data-i18n="propiedad_7591_title">Ático Dúplex Terrazas Vistas 360º</h3>
+                            <p class="property-desc" data-i18n="propiedad_7591_desc">Extraordinaria vivienda con terrazas y vistas espectaculares de 360 grados al mar y la montaña. Gran oportunidad.</p>
+                            <div class="property-specs">
+                                <span>3 Hab</span>
+                                <span>·</span>
+                                <span>2 Baños</span>
+                                <span>·</span>
+                                <span>135 m²</span>
+                            </div>
+                            <div class="property-footer">
+                                <div class="property-price-container">
+                                    <span class="property-price">389.000 €</span>
+                                </div>
+                                <span class="property-ref">Ref. 7591</span>
+                            </div>
+                            <div class="property-card-actions">
+                                <a href="contacto.html" class="btn btn-secondary btn-full btn-card-action" data-i18n="propiedades.cta">Me interesa</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property 6: Ref. 2539 - Ático en Monte Pego -->
+                    <div class="property-card" data-category="penthouse">
+                        <div class="property-image-container">
+                            <div class="property-card-vector vector-montepego">
+                                <i class="fa-solid fa-mountain-sun card-vector-icon"></i>
+                                <span class="vector-caption">Gran Terraza Panorámica</span>
+                            </div>
+                            <span class="property-badge badge-new" data-i18n="propiedades.badge_novelty">Novedad</span>
+                            <span class="property-status status-sale" data-i18n="propiedades.status_sale">En Venta</span>
+                        </div>
+                        <div class="property-info">
+                            <span class="property-location">Monte Pego</span>
+                            <h3 class="property-title" data-i18n="propiedad_2539_title">Ático con Terraza y Vistas al Mar</h3>
+                            <p class="property-desc" data-i18n="propiedad_2539_desc">Exclusivo ático con enorme terraza panorámica y vistas únicas a la bahía y el parque natural en Monte Pego.</p>
+                            <div class="property-specs">
+                                <span>3 Hab</span>
+                                <span>·</span>
+                                <span>2 Baños</span>
+                                <span>·</span>
+                                <span>109 m²</span>
+                            </div>
+                            <div class="property-footer">
+                                <div class="property-price-container">
+                                    <span class="property-price">295.000 €</span>
+                                </div>
+                                <span class="property-ref">Ref. 2539</span>
+                            </div>
+                            <div class="property-card-actions">
+                                <a href="contacto.html" class="btn btn-secondary btn-full btn-card-action" data-i18n="propiedades.cta">Me interesa</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div style="text-align: center; margin-top: 50px;">
+                    <a href="propiedades.html" class="btn btn-outline" style="padding: 15px 40px;" data-i18n="propiedades.ver_todas">Ver Todas las Propiedades</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section (Compact Carousel) -->
+        <section id="testimonios" class="testimonials-section section-padding scroll-animate" data-animate="fade-up">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-tag" data-i18n="testimonios.tag">Lo que dicen de nosotros</span>
+                        <h2 class="section-title" data-i18n="testimonios.title">Opiniones de clientes</h2>
+                    </div>
+                </div>
+                
+                <div class="testimonial-compact-carousel">
+                    <div class="testimonial-carousel-track" id="testimonial-track">
+                        <div class="testimonial-slide active">
+                            <i class="fa-solid fa-quote-left testimonial-quote-icon"></i>
+                            <p class="slide-text" data-i18n="testimonios.1.text">"Xaro es un gran profesional. Teníamos la casa a la venta más de 3 años en otras inmobiliarias y ella la vendió en 5 meses. Se implicó por completo con un análisis exhaustivo de la vivienda, en coordinación con profesionales de la construcción que ella misma gestionó. Es una excelente profesional y una mejor persona."</p>
+                            <div class="slide-author">
+                                <div class="slide-author-stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <strong data-i18n="testimonios.1.author">Sofia Fernández</strong>
+                                <span data-i18n="testimonios.1.role">Propietaria, Pego</span>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <i class="fa-solid fa-quote-left testimonial-quote-icon"></i>
+                            <p class="slide-text" data-i18n="testimonios.2.text">"Desde la primera visita hasta la firma, Xaro estuvo a nuestro lado en todo momento. Su conocimiento del mercado de la Marina Alta nos ayudó a encontrar exactamente lo que buscábamos. Proceso claro, sin sorpresas y con un trato cercano que marca la diferencia."</p>
+                            <div class="slide-author">
+                                <div class="slide-author-stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <strong data-i18n="testimonios.2.author">Carlos y Mireia</strong>
+                                <span data-i18n="testimonios.2.role">Compradores, Monte Pego</span>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <i class="fa-solid fa-quote-left testimonial-quote-icon"></i>
+                            <p class="slide-text" data-i18n="testimonios.3.text">"Confiamos en Xaro para la venta de la casa de mis padres y el resultado no pudo ser mejor. Profesionalidad, honestidad y mucho cariño en el trato. La recomendamos sin reservas a todo aquel que quiera vender o comprar en la zona."</p>
+                            <div class="slide-author">
+                                <div class="slide-author-stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <strong data-i18n="testimonios.3.author">Ana Marí</strong>
+                                <span data-i18n="testimonios.3.role">Propietaria, Vall de Gallinera</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-carousel-nav">
+                        <button class="carousel-dot active" data-index="0" aria-label="Testimonio 1" data-i18n-aria="testimonios.1.text"></button>
+                        <button class="carousel-dot" data-index="1" aria-label="Testimonio 2" data-i18n-aria="testimonios.2.text"></button>
+                        <button class="carousel-dot" data-index="2" aria-label="Testimonio 3" data-i18n-aria="testimonios.3.text"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who We Are Section (merged Sobre Mí + Conócenos) -->
+        <section id="quienes-somos" class="who-section section-padding scroll-animate" data-animate="fade-up">
+            <div class="container">
+                <div class="who-grid">
+                    
+                    <!-- Image Collage Block (Left) -->
+                    <div class="who-design-block">
+                        <div class="who-collage-wrapper">
+                            <div class="who-collage-main">
+                                <img src="assets/agent.png" alt="Xaro Pinto - Asesora Inmobiliaria" class="who-img">
+                            </div>
+                            <div class="who-collage-secondary">
+                                <img src="assets/agency_office.png" alt="Oficina Xaro Pinto" class="who-img-secondary">
+                            </div>
+                            <div class="who-floating-quote">
+                                <p>El secreto no es vender casas, sino conectar a personas con sus verdaderos hogares.</p>
+                                <span>— Xaro Pinto</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Text Content (Right) -->
+                    <div class="who-text-content">
+                        <span class="section-tag" data-i18n="quienes.tag">Cercanía y Confianza</span>
+                        <h2 class="section-title" data-i18n="quienes.title">Xaro Pinto &mdash; Tu asesora inmobiliaria en la Marina Alta</h2>
+                        
+                        <div class="who-pull-quote">
+                            <p data-i18n="quienes.pull_quote">Sabemos que detrás de cada vivienda hay decisiones importantes. Por eso, te acompañamos con honestidad, información clara y un plan definido.</p>
+                        </div>
+
+                        <p data-i18n="quienes.text">Nací y crecí en la <strong>Marina Alta</strong>. Pego no es solo donde trabajo, es mi hogar. Mi método combina análisis riguroso, estrategia de marketing eficaz y acompañamiento cercano para que cada proceso sea claro, ágil y exitoso.</p>
+                        
+                        <div class="who-points">
+                            <div class="who-point">
+                                <span class="who-point-num">01</span>
+                                <div class="who-point-text">
+                                    <strong data-i18n="quienes.point1_title">Trato Familiar</strong>
+                                    <p data-i18n="quienes.point1_text">Te escucho de verdad para entender tus necesidades. Sin presiones.</p>
+                                </div>
+                            </div>
+                            <div class="who-point">
+                                <span class="who-point-num">02</span>
+                                <div class="who-point-text">
+                                    <strong data-i18n="quienes.point2_title">Transparencia Total</strong>
+                                    <p data-i18n="quienes.point2_text">Explicaciones claras en cada paso del proceso, papeleo y costes.</p>
+                                </div>
+                            </div>
+                            <div class="who-point">
+                                <span class="who-point-num">03</span>
+                                <div class="who-point-text">
+                                    <strong data-i18n="quienes.point3_title">Especialización Local</strong>
+                                    <p data-i18n="quienes.point3_text">Nadie conoce las calles de Pego, Monte Pego y el valle como alguien de aquí.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="who-cards">
+                            <div class="who-card">
+                                <i class="fa-solid fa-house-chimney"></i>
+                                <h4 data-i18n="quienes.card1_title">Cartera Exclusiva</h4>
+                                <p data-i18n="quienes.card1_text">Propiedades seleccionadas con oportunidades de inversión a tu medida.</p>
+                            </div>
+                            <div class="who-card">
+                                <i class="fa-solid fa-handshake"></i>
+                                <h4 data-i18n="quienes.card2_title">Valoración Profesional</h4>
+                                <p data-i18n="quienes.card2_text">Análisis de mercado para vender al mejor precio en el menor tiempo.</p>
+                            </div>
+                        </div>
+
+                        <div class="who-signature">
+                            <div class="who-sig-text">
+                                <strong>Xaro Pinto</strong>
+                                <span data-i18n="quienes.signature">Fundadora</span>
+                            </div>
+                            <img src="assets/logo.png" alt="Xaro Pinto Logo" class="who-sig-logo">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servicios" class="services-section section-padding scroll-animate" data-animate="fade-up">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-tag" data-i18n="servicios.tag">¿Qué puedo hacer por ti?</span>
+                        <h2 class="section-title" data-i18n="servicios.title">Servicios Inmobiliarios Profesionales</h2>
+                    </div>
+                </div>
+
+                <div class="services-grid">
+                    
+                    <!-- Service 01: Buying -->
+                    <div class="service-card">
+                        <span class="service-number">01</span>
+                        <h3 class="service-title" data-i18n="servicios.1.title">Búsqueda y Compra</h3>
+                        <p class="service-desc" data-i18n="servicios.1.desc">Te ayudo a encontrar la vivienda perfecta en Pego o la Marina Alta. Filtro las opciones, realizo las visitas técnicas preliminares y negocio el mejor precio por ti.</p>
+                        <ul class="service-list">
+                            <li data-i18n="servicios.1.li1">Comprobación legal y catastral completa</li>
+                            <li data-i18n="servicios.1.li2">Soporte y asesoramiento con financiación local</li>
+                            <li data-i18n="servicios.1.li3">Selección personalizada fuera de mercado habitual</li>
+                        </ul>
+                        <a href="contacto.html?asunto=buy" class="btn btn-outline btn-full" data-i18n="servicios.1.cta">Comenzar Búsqueda</a>
+                    </div>
+
+                    <!-- Service 02: Selling -->
+                    <div class="service-card active">
+                        <span class="service-number">02</span>
+                        <h3 class="service-title" data-i18n="servicios.2.title">Marketing y Venta</h3>
+                        <p class="service-desc" data-i18n="servicios.2.desc">Vendo tu casa al mejor precio del mercado en tiempo récord. Utilizo fotografía profesional, planos detallados y portales inmobiliarios nacionales e internacionales.</p>
+                        <ul class="service-list">
+                            <li data-i18n="servicios.2.li1">Valoración técnica de mercado gratuita</li>
+                            <li data-i18n="servicios.2.li2">Reportaje fotográfico y planos comerciales destacados</li>
+                            <li data-i18n="servicios.2.li3">Promoción activa y segmentada en toda Europa</li>
+                        </ul>
+                        <a href="#modal-vender" class="btn btn-primary btn-full valuation-trigger" data-i18n="servicios.2.cta">Vender mi Propiedad</a>
+                    </div>
+
+                    <!-- Service 03: Rentals -->
+                    <div class="service-card">
+                        <span class="service-number">03</span>
+                        <h3 class="service-title" data-i18n="servicios.3.title">Gestión de Alquiler</h3>
+                        <p class="service-desc" data-i18n="servicios.3.desc">¿Quieres alquilar tu propiedad con total tranquilidad? Selecciono inquilinos solventes, redacto contratos actualizados y gestiono los depósitos oficiales.</p>
+                        <ul class="service-list">
+                            <li data-i18n="servicios.3.li1">Filtro riguroso de solvencia económica</li>
+                            <li data-i18n="servicios.3.li2">Gestión y asesoramiento de seguros de impago</li>
+                            <li data-i18n="servicios.3.li3">Redacción de contratos oficiales según ley (LAU)</li>
+                        </ul>
+                        <a href="contacto.html?asunto=rent" class="btn btn-outline btn-full" data-i18n="servicios.3.cta">Alquilar mi Casa</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact CTA Banner -->
+        <section id="contacto" class="contact-cta-banner section-padding scroll-animate" data-animate="fade-up" style="background-color: var(--color-bg); text-align: center;">
+            <div class="container" style="max-width: 800px;">
+                <div style="display: flex; justify-content: center;">
+                    <span class="section-tag" style="justify-content: center;" data-i18n="contacto.tag">Hablemos</span>
+                </div>
+                <h2 class="section-title" data-i18n="contacto.title">¿Hablamos de tu propiedad?</h2>
+                <p class="contact-lead" style="margin-bottom: 40px; color: var(--color-text-light);" data-i18n="contacto.lead">
+                    Ya sea para comprar, vender o simplemente pedir asesoramiento, estoy aquí para ayudarte. Contáctame ahora y empezaremos a trabajar en tu objetivo.
+                </p>
+                <div class="cta-actions" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a href="contacto.html" class="btn btn-primary" style="padding: 15px 40px; font-size: 1rem;" data-i18n="contacto.cta_message"><i class="fa-solid fa-paper-plane" style="margin-right: 8px;"></i> Escríbeme un mensaje</a>
+                    <a href="tel:+34622483231" class="btn btn-outline" style="padding: 15px 40px; font-size: 1rem; border-color: var(--color-primary); color: var(--color-primary);" data-i18n="contacto.cta_call"><i class="fa-solid fa-phone" style="margin-right: 8px;"></i> Llamar ahora</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="assets/logo.png" alt="Xaro Pinto Logo" class="footer-logo">
+                    <p class="footer-brand-desc" data-i18n="footer.desc">Tu asesora inmobiliaria local de total confianza en Pego y toda la comarca de la Marina Alta.</p>
+                    <div class="footer-accreditations">
+                        <span class="accred-badge">RAICV <strong>Nº 3261</strong></span>
+                        <span class="accred-badge">Colaborador de <strong>Baerz & Co</strong></span>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/xaropinto" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/xaropinto" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-i18n="footer.nav_title">Navegación</h4>
+                    <ul>
+                        <li><a href="#inicio" data-i18n="nav.inicio">Inicio</a></li>
+                        <li><a href="propiedades.html" data-i18n="nav.propiedades">Propiedades</a></li>
+                        <li><a href="#quienes-somos" data-i18n="nav.conocenos">Conócenos</a></li>
+                        <li><a href="#servicios" data-i18n="nav.servicios">Servicios</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="contacto.html" data-i18n="nav.contactar">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-i18n="footer.zones_title">Zonas de Interés</h4>
+                    <ul>
+                        <li><a href="#">Pego Centro</a></li>
+                        <li><a href="#">Monte Pego</a></li>
+                        <li><a href="#">Vall de Gallinera</a></li>
+                        <li><a href="#">Adsubia / L'Atzúbia</a></li>
+                        <li><a href="#">El Vergel / Els Poblets</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4 data-i18n="footer.contact_title">Contacto</h4>
+                    <p><i class="fa-solid fa-phone"></i> +34 622 483 231</p>
+                    <p><i class="fa-solid fa-envelope"></i> info@xaropinto.com</p>
+                    <p><i class="fa-solid fa-location-dot"></i> C/ Major, 16, 4º, 10ª, Pego (Alicante)</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2026 Xaro Pinto Inmobiliaria. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="#" class="legal-trigger" data-modal="modal-legal" data-i18n="footer.legal">Aviso Legal</a>
+                    <a href="#" class="legal-trigger" data-modal="modal-privacidad" data-i18n="footer.privacy">Política de Privacidad</a>
+                    <a href="#" class="legal-trigger" data-modal="modal-cookies" data-i18n="footer.cookies">Política de Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Vender (Valoración de Propiedad) -->
+    <div id="modal-vender" class="modal-overlay">
+        <div class="modal-container modal-wizard-container">
+            <button class="modal-close" id="close-modal-vender" aria-label="Cerrar modal">&times;</button>
+            
+            <div class="wizard-header">
+                <span class="wizard-tag" data-i18n="modal.valuation_tag">Valoración Gratuita</span>
+                <h3 class="wizard-title" data-i18n="modal.valuation_title">¿Cuánto vale tu propiedad?</h3>
+                <div class="wizard-progress-bar">
+                    <div class="wizard-progress" id="valuation-progress" style="width: 14.28%;"></div>
+                </div>
+                <span class="wizard-step-indicator" id="valuation-step-indicator">Paso 1 de 7</span>
+            </div>
+            
+            <form id="valuation-wizard-form" class="wizard-form">
+                
+                <!-- Step 1: Tipo de Inmueble -->
+                <div class="wizard-step active" data-step="1">
+                    <h4 class="step-question" data-i18n="modal.step1_question">1. ¿Qué tipo de propiedad deseas valorar?</h4>
+                    <div class="wizard-options-grid">
+                        <label class="wizard-option-card">
+                            <input type="radio" name="prop_type" value="piso" required checked>
+                            <div class="option-card-content">
+                                <i class="fa-solid fa-building"></i>
+                                <span data-i18n="modal.step1_opt1">Piso / Apartamento</span>
+                            </div>
+                        </label>
+                        <label class="wizard-option-card">
+                            <input type="radio" name="prop_type" value="chalet">
+                            <div class="option-card-content">
+                                <i class="fa-solid fa-house-chimney"></i>
+                                <span data-i18n="modal.step1_opt2">Chalet / Villa</span>
+                            </div>
+                        </label>
+                        <label class="wizard-option-card">
+                            <input type="radio" name="prop_type" value="rustica">
+                            <div class="option-card-content">
+                                <i class="fa-solid fa-wheat-awn"></i>
+                                <span data-i18n="modal.step1_opt3">Casa de Campo</span>
+                            </div>
+                        </label>
+                        <label class="wizard-option-card">
+                            <input type="radio" name="prop_type" value="atico">
+                            <div class="option-card-content">
+                                <i class="fa-solid fa-cubes"></i>
+                                <span data-i18n="modal.step1_opt4">Ático</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Ubicación -->
+                <div class="wizard-step" data-step="2">
+                    <h4 class="step-question" data-i18n="modal.step2_question">2. ¿Dónde se encuentra ubicada?</h4>
+                    <div class="wizard-options-grid">
+                        <label class="wizard-option-card">
+                            <input type="radio" name="prop_location" value="pego" required checked>
+                            <div class="option-card-content">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span data-i18n="modal.step2_opt1">Pego Centro</span>
+                            </div>
+                        </label>
+                        <label class="wizard-option-card">
+                            <input type="radio" name="prop_location" value="monte_pego">
+                            <div class="option-card-content">
+                                <i class="fa-solid fa-mountain-sun"></i>
+                                <span data-i18n="modal.step2_opt2">Monte Pego</span>
+                            </div>
+                        </label>
+                        <label class="wizard-option-card">
+                            <input type="radio" name="prop_location" value="vall_gallinera">
+                            <div class="option-card-content">
+                                <i class="fa-solid fa-tree"></i>
+                                <span data-i18n="modal.step2_opt3">Vall de Gallinera</span>
+                            </div>
+                        </label>
+                        <label class="wizard-option-card">
+                            <input type="radio" name="prop_location" value="otra">
+                            <div class="option-card-content">
+                                <i class="fa-solid fa-map-pin"></i>
+                                <span data-i18n="modal.step2_opt4">Otra Zona</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Superficie -->
+                <div class="wizard-step" data-step="3">
+                    <h4 class="step-question" data-i18n="modal.step3_question">3. ¿Qué superficie construida aproximada tiene?</h4>
+                    <div class="wizard-input-wrap">
+                        <input type="number" id="val-size" name="prop_size" placeholder="Ej. 120" min="10" max="5000" class="wizard-text-input" data-i18n="modal.step3_placeholder">
+                        <span class="input-suffix">m²</span>
+                    </div>
+                    <p class="step-tip" data-i18n="modal.step3_tip">Si no la sabes con exactitud, introduce un valor estimado. Nos basaremos también en el catastro.</p>
+                </div>
+                
+                <!-- Step 4: Habitaciones -->
+                <div class="wizard-step" data-step="4">
+                    <h4 class="step-question" data-i18n="modal.step4_question">4. ¿De cuántos dormitorios dispone?</h4>
+                    <div class="wizard-options-horizontal">
+                        <label class="wizard-option-pill">
+                            <input type="radio" name="prop_beds" value="1" required>
+                            <span data-i18n="modal.step4_opt1">1</span>
+                        </label>
+                        <label class="wizard-option-pill">
+                            <input type="radio" name="prop_beds" value="2">
+                            <span data-i18n="modal.step4_opt2">2</span>
+                        </label>
+                        <label class="wizard-option-pill">
+                            <input type="radio" name="prop_beds" value="3" checked>
+                            <span data-i18n="modal.step4_opt3">3</span>
+                        </label>
+                        <label class="wizard-option-pill">
+                            <input type="radio" name="prop_beds" value="4+">
+                            <span data-i18n="modal.step4_opt4">4 o más</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Step 5: Precio Deseado -->
+                <div class="wizard-step" data-step="5">
+                    <h4 class="step-question" data-i18n="modal.step5_question">5. ¿Qué valor de mercado estimas o deseas obtener?</h4>
+                    <div class="wizard-input-wrap">
+                        <input type="number" id="val-price" name="prop_expected_price" placeholder="Ej. 180000" min="1000" max="10000000" class="wizard-text-input" data-i18n="modal.step5_placeholder">
+                        <span class="input-suffix">€</span>
+                    </div>
+                    <p class="step-tip" data-i18n="modal.step5_tip">No te preocupes, realizaremos una valoración profesional exhaustiva basada en testigos reales.</p>
+                </div>
+                
+                <!-- Step 6: Características Clave -->
+                <div class="wizard-step" data-step="6">
+                    <h4 class="step-question" data-i18n="modal.step6_question">6. ¿Tiene alguna de estas características?</h4>
+                    <div class="wizard-checkboxes-grid">
+                        <label class="wizard-checkbox-card">
+                            <input type="checkbox" name="prop_features" value="piscina">
+                            <div class="checkbox-card-content">
+                                <i class="fa-solid fa-water-ladder"></i>
+                                <span data-i18n="modal.step6_opt1">Piscina</span>
+                            </div>
+                        </label>
+                        <label class="wizard-checkbox-card">
+                            <input type="checkbox" name="prop_features" value="garaje">
+                            <div class="checkbox-card-content">
+                                <i class="fa-solid fa-car"></i>
+                                <span data-i18n="modal.step6_opt2">Garaje</span>
+                            </div>
+                        </label>
+                        <label class="wizard-checkbox-card">
+                            <input type="checkbox" name="prop_features" value="terraza">
+                            <div class="checkbox-card-content">
+                                <i class="fa-solid fa-umbrella-beach"></i>
+                                <span data-i18n="modal.step6_opt3">Terraza</span>
+                            </div>
+                        </label>
+                        <label class="wizard-checkbox-card">
+                            <input type="checkbox" name="prop_features" value="vistas">
+                            <div class="checkbox-card-content">
+                                <i class="fa-solid fa-eye"></i>
+                                <span data-i18n="modal.step6_opt4">Vistas al Mar</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Step 7: Datos de Contacto -->
+                <div class="wizard-step" data-step="7">
+                    <h4 class="step-question" data-i18n="modal.step7_question">7. ¿Dónde te enviamos el informe de valoración?</h4>
+                    <div class="wizard-fields-container">
+                        <div class="wizard-form-group">
+                            <label for="val-name" data-i18n="modal.step7_label_name">Nombre completo *</label>
+                            <input type="text" id="val-name" name="val_name" class="wizard-field-input" placeholder="Tu nombre" data-i18n="modal.step7_placeholder_name">
+                        </div>
+                        <div class="wizard-form-group">
+                            <label for="val-phone" data-i18n="modal.step7_label_phone">Teléfono de contacto *</label>
+                            <input type="tel" id="val-phone" name="val_phone" class="wizard-field-input" placeholder="Ej. 600 000 000" data-i18n="modal.step7_placeholder_phone">
+                        </div>
+                        <div class="wizard-form-group">
+                            <label for="val-email" data-i18n="modal.step7_label_email">Correo electrónico *</label>
+                            <input type="email" id="val-email" name="val_email" class="wizard-field-input" placeholder="tu@email.com" data-i18n="modal.step7_placeholder_email">
+                        </div>
+                        <div class="wizard-form-agreement">
+                            <input type="checkbox" id="val-privacy" name="val_privacy" required>
+                            <label for="val-privacy" data-i18n="modal.step7_agreement">Acepto la <a href="#" class="legal-trigger" data-modal="modal-privacidad">política de privacidad</a> para el estudio de mi propiedad.</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="wizard-actions">
+                    <button type="button" class="btn btn-outline" id="wizard-prev" style="display: none;" data-i18n="modal.wizard_prev">Anterior</button>
+                    <button type="button" class="btn btn-primary" id="wizard-next" data-i18n="modal.wizard_next">Siguiente</button>
+                    <button type="submit" class="btn btn-primary" id="wizard-submit" style="display: none;" data-i18n="modal.wizard_submit">Enviar Valoración</button>
+                </div>
+                
+                <div id="wizard-status-message" class="wizard-status"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Aviso Legal -->
+    <div id="modal-legal" class="modal-overlay">
+        <div class="modal-container legal-modal-container">
+            <button class="modal-close close-legal-modal" aria-label="Cerrar modal">&times;</button>
+            <h3 class="modal-title">Aviso Legal</h3>
+            <div class="legal-content">
+                <p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSI-CE), se exponen los siguientes datos identificativos del titular del sitio web:</p>
+                <p><strong>Titular:</strong> Xaro Pinto (Inmobiliaria Xaro Pinto)<br>
+                <strong>Dirección de Oficina:</strong> C/ Major, 16, 4º, 10ª, 03780 Pego (Alicante)<br>
+                <strong>Teléfono:</strong> +34 622 483 231<br>
+                <strong>Email:</strong> info@xaropinto.com<br>
+                <strong>Acreditación Profesional:</strong> Agente de Intermediación Inmobiliaria de la Comunidad Valenciana (RAICV), nº de registro oficial 3261.</p>
+                <p>El acceso y/o uso de este portal atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas. Las citadas Condiciones serán de aplicación independientemente de las Condiciones Generales de Contratación que en su caso resulten de obligado cumplimiento.</p>
+                <p>El sitio web proporciona acceso a multitud de informaciones, servicios o datos en Internet pertenecientes a Xaro Pinto. El USUARIO asume la responsabilidad del uso del portal.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Política de Privacidad -->
+    <div id="modal-privacidad" class="modal-overlay">
+        <div class="modal-container legal-modal-container">
+            <button class="modal-close close-legal-modal" aria-label="Cerrar modal">&times;</button>
+            <h3 class="modal-title">Política de Privacidad</h3>
+            <div class="legal-content">
+                <p>De conformidad con lo dispuesto en el Reglamento General de Protección de Datos (RGPD) de la UE 2016/679 y la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales, le informamos que los datos que nos facilite a través de los formularios de este sitio web serán tratados de forma confidencial y quedarán incorporados a la base de datos de Xaro Pinto.</p>
+                <p><strong>Responsable del Tratamiento:</strong> Xaro Pinto<br>
+                <strong>Finalidad:</strong> Responder a sus consultas, enviarle información solicitada sobre propiedades y enviarle análisis de valoración inmobiliaria gratuita si los solicita.<br>
+                <strong>Legitimación:</strong> Su consentimiento explícito al marcar la casilla de aceptación y enviar el formulario.<br>
+                <strong>Destinatarios:</strong> No se cederán datos a terceros salvo obligación legal o necesidad técnica del servicio.<br>
+                <strong>Derechos:</strong> Tiene derecho a acceder, rectificar, limitar y suprimir sus datos escribiendo un correo electrónico a info@xaropinto.com adjuntando copia de su documento de identidad.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Política de Cookies -->
+    <div id="modal-cookies" class="modal-overlay">
+        <div class="modal-container legal-modal-container">
+            <button class="modal-close close-legal-modal" aria-label="Cerrar modal">&times;</button>
+            <h3 class="modal-title">Política de Cookies</h3>
+            <div class="legal-content">
+                <p>Este sitio web utiliza cookies propias y de terceros para recopilar información estadística sobre su navegación y mostrarle publicidad relacionada con sus preferencias mediante el análisis de sus hábitos de navegación.</p>
+                <p><strong>¿Qué son las cookies?</strong> Una cookie es un fichero que se descarga en su ordenador al acceder a determinadas páginas web. Permiten a una página web almacenar y recuperar información sobre los hábitos de navegación de un usuario o de su equipo.</p>
+                <p><strong>Cookies utilizadas:</strong><br>
+                - <em>Cookies técnicas:</em> Necesarias para el correcto funcionamiento de la web (filtros de búsqueda, sesión de navegación).<br>
+                - <em>Cookies analíticas (Google Analytics):</em> Nos permiten cuantificar el número de usuarios y realizar la medición y análisis estadístico del uso que hacen los usuarios de nuestra web.</p>
+                <p>Puede usted permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su ordenador.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Javascript -->
+    <script src="i18n.js"></script>
+    <script>i18n.init();</script>
+    <script src="app.js"></script>
+</body>
+</html>

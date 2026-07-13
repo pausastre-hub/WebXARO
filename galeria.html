@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xaro Pinto | Galería</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--color-bg); color: var(--color-text); display: flex; height: 100vh; overflow: hidden; }
+
+        .gallery-layout { display: flex; width: 100%; height: 100vh; padding-top: 80px; }
+
+        /* Sidebar */
+        .gallery-sidebar { width: 280px; min-width: 280px; background: var(--color-white); border-right: 1px solid var(--color-border); display: flex; flex-direction: column; overflow: hidden; }
+        .sidebar-header { padding: 24px 20px 16px; border-bottom: 1px solid var(--color-border); }
+        .sidebar-header h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.3px; }
+        .sidebar-header p { font-size: 0.75rem; color: var(--color-text-light); margin-top: 4px; }
+        .sidebar-projects { flex: 1; overflow-y: auto; padding: 12px 0; }
+        .project-folder { display: flex; align-items: center; gap: 10px; padding: 10px 20px; cursor: pointer; transition: var(--transition-smooth); border-left: 3px solid transparent; }
+        .project-folder:hover { background: var(--color-primary-light); }
+        .project-folder.active { background: var(--color-primary-light); border-left-color: var(--color-primary); }
+        .project-folder i { color: var(--color-primary); font-size: 1rem; width: 20px; text-align: center; }
+        .project-folder .folder-name { flex: 1; font-size: 0.85rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .project-folder .folder-count { font-size: 0.7rem; color: var(--color-text-light); background: var(--color-bg); padding: 2px 8px; border-radius: 10px; }
+        .project-folder .folder-actions { display: none; gap: 4px; }
+        .project-folder:hover .folder-actions { display: flex; }
+        .folder-action-btn { background: none; border: none; cursor: pointer; color: var(--color-text-light); font-size: 0.75rem; padding: 2px 4px; transition: var(--transition-smooth); }
+        .folder-action-btn:hover { color: var(--color-primary); }
+        .folder-action-btn.delete:hover { color: #e74c3c; }
+        .sidebar-footer { padding: 16px 20px; border-top: 1px solid var(--color-border); }
+        .btn-new-folder { width: 100%; padding: 10px; background: none; border: 1px dashed var(--color-border); color: var(--color-text-light); font-family: var(--font-body); font-size: 0.8rem; cursor: pointer; transition: var(--transition-smooth); display: flex; align-items: center; justify-content: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-new-folder:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+        /* Main area */
+        .gallery-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--color-bg); }
+        .gallery-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; background: var(--color-white); border-bottom: 1px solid var(--color-border); }
+        .toolbar-left { display: flex; align-items: center; gap: 12px; }
+        .toolbar-left h3 { font-size: 1rem; font-weight: 500; }
+        .toolbar-left span { font-size: 0.75rem; color: var(--color-text-light); }
+        .toolbar-right { display: flex; gap: 10px; }
+        .btn-toolbar { padding: 8px 18px; font-family: var(--font-body); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--color-border); background: var(--color-white); cursor: pointer; transition: var(--transition-smooth); display: flex; align-items: center; gap: 6px; }
+        .btn-toolbar:hover { border-color: var(--color-primary); color: var(--color-primary); }
+        .btn-toolbar.primary { background: var(--color-primary); color: var(--color-white); border-color: var(--color-primary); }
+        .btn-toolbar.primary:hover { background: var(--color-primary-dark); }
+
+        /* Empty state */
+        .gallery-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--color-text-light); }
+        .gallery-empty i { font-size: 3rem; opacity: 0.3; }
+        .gallery-empty h3 { font-size: 1.2rem; font-weight: 400; }
+        .gallery-empty p { font-size: 0.85rem; }
+
+        /* Photo grid */
+        .photo-grid { flex: 1; overflow-y: auto; padding: 24px 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; align-content: start; }
+        .photo-card { background: var(--color-white); border: 1px solid var(--color-border); overflow: hidden; cursor: pointer; transition: var(--transition-smooth); position: relative; }
+        .photo-card:hover { transform: translateY(-3px); border-color: var(--color-primary); }
+        .photo-card .photo-thumb { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: var(--color-bg); }
+        .photo-card .photo-info { padding: 12px 14px; }
+        .photo-card .photo-name { font-size: 0.8rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .photo-card .photo-date { font-size: 0.65rem; color: var(--color-text-light); margin-top: 2px; }
+        .photo-card .photo-check { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border: 2px solid rgba(255,255,255,0.7); border-radius: 50%; background: rgba(0,0,0,0.3); display: none; align-items: center; justify-content: center; color: #fff; font-size: 0.65rem; }
+        .photo-card.selected .photo-check { display: flex; background: var(--color-primary); border-color: var(--color-primary); }
+        .photo-card.selected { border-color: var(--color-primary); }
+
+        /* Lightbox */
+        .lightbox-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; display: none; align-items: center; justify-content: center; }
+        .lightbox-overlay.open { display: flex; }
+        .lightbox-content { max-width: 90vw; max-height: 90vh; display: flex; gap: 30px; align-items: flex-start; }
+        .lightbox-image { max-width: 65vw; max-height: 85vh; object-fit: contain; border: 1px solid rgba(255,255,255,0.1); }
+        .lightbox-sidebar { width: 280px; background: rgba(255,255,255,0.05); padding: 24px; color: #fff; display: flex; flex-direction: column; gap: 16px; }
+        .lightbox-sidebar h4 { font-size: 0.9rem; font-weight: 500; }
+        .lightbox-sidebar label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); }
+        .lightbox-sidebar input, .lightbox-sidebar textarea { width: 100%; padding: 8px 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); color: #fff; font-family: var(--font-body); font-size: 0.8rem; outline: none; }
+        .lightbox-sidebar input:focus, .lightbox-sidebar textarea:focus { border-color: var(--color-primary); }
+        .lightbox-sidebar textarea { min-height: 80px; resize: vertical; }
+        .lightbox-close { position: fixed; top: 20px; right: 30px; font-size: 2rem; color: #fff; cursor: pointer; background: none; border: none; z-index: 2001; opacity: 0.6; transition: var(--transition-smooth); }
+        .lightbox-close:hover { opacity: 1; }
+        .lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); font-size: 2rem; color: #fff; cursor: pointer; background: none; border: none; z-index: 2001; opacity: 0.4; transition: var(--transition-smooth); padding: 20px; }
+        .lightbox-nav:hover { opacity: 1; }
+        .lightbox-nav.prev { left: 20px; }
+        .lightbox-nav.next { right: 20px; }
+
+        /* Modal */
+        .modal-overlay-local { position: fixed; inset: 0; background: rgba(39,28,26,0.6); backdrop-filter: blur(4px); z-index: 3000; display: none; align-items: center; justify-content: center; }
+        .modal-overlay-local.open { display: flex; }
+        .modal-box { background: var(--color-white); border: 1px solid var(--color-border); padding: 40px; width: 90%; max-width: 420px; }
+        .modal-box h3 { font-size: 1.2rem; font-weight: 500; margin-bottom: 8px; }
+        .modal-box p { font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 24px; }
+        .modal-box input { width: 100%; padding: 12px 14px; border: 1px solid var(--color-border); font-family: var(--font-body); font-size: 0.9rem; outline: none; transition: var(--transition-smooth); }
+        .modal-box input:focus { border-color: var(--color-primary); }
+        .modal-actions { display: flex; gap: 10px; margin-top: 24px; justify-content: flex-end; }
+        .modal-actions .btn { padding: 10px 24px; font-size: 0.75rem; }
+
+        /* Selection toolbar */
+        .selection-bar { display: none; align-items: center; gap: 12px; padding: 8px 32px; background: var(--color-primary); color: #fff; font-size: 0.8rem; }
+        .selection-bar.show { display: flex; }
+        .selection-bar button { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 6px 14px; font-family: var(--font-body); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: var(--transition-smooth); }
+        .selection-bar button:hover { background: rgba(255,255,255,0.3); }
+
+        /* Folder view breadcrumb */
+        .folder-breadcrumb { padding: 12px 32px 0; font-size: 0.8rem; color: var(--color-text-light); display: flex; align-items: center; gap: 8px; }
+        .folder-breadcrumb a { color: var(--color-primary); cursor: pointer; }
+        .folder-breadcrumb a:hover { text-decoration: underline; }
+
+        /* I18n fallback for folder renaming input */
+        .hidden { display: none !important; }
+
+        @media (max-width: 768px) {
+            .gallery-sidebar { width: 220px; min-width: 220px; }
+            .gallery-toolbar { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+            .toolbar-right { width: 100%; justify-content: flex-end; }
+            .photo-grid { padding: 16px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+            .lightbox-content { flex-direction: column; max-width: 95vw; }
+            .lightbox-image { max-width: 100%; max-height: 50vh; }
+            .lightbox-sidebar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header scrolled" style="background: rgba(247,243,237,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--color-border); padding: 15px 0;">
+        <div class="header-container">
+            <a href="index.html" class="logo-link">
+                <img src="assets/logo.png" alt="Xaro Pinto" class="logo-img" style="height: 40px;">
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="propiedades.html" class="nav-link">Propiedades</a></li>
+                    <li><a href="index.html#quienes-somos" class="nav-link">Conócenos</a></li>
+                    <li><a href="index.html#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="galeria.html" class="nav-link active">Galería</a></li>
+                    <li><a href="contacto.html" class="nav-link nav-btn-mobile">Contactar</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="contacto.html" class="btn btn-secondary nav-btn-desktop">Contactar</a>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="gallery-layout">
+        <!-- Sidebar -->
+        <aside class="gallery-sidebar">
+            <div class="sidebar-header">
+                <h2>Proyectos</h2>
+                <p id="folder-count-label">0 carpetas</p>
+            </div>
+            <div class="sidebar-projects" id="folder-list"></div>
+            <div class="sidebar-footer">
+                <button class="btn-new-folder" onclick="openNewFolderModal()"><i class="fa-solid fa-plus"></i> Nueva carpeta</button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="gallery-main">
+            <div class="gallery-toolbar">
+                <div class="toolbar-left">
+                    <h3 id="current-folder-title">Todas las fotos</h3>
+                    <span id="photo-count-label"></span>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn-toolbar" onclick="openPromptModal()" title="Editar prompt de IA generado"><i class="fa-solid fa-wand-magic-sparkles"></i> Editar prompt</button>
+                    <button class="btn-toolbar" onclick="document.getElementById('file-input').click()" title="Subir imágenes"><i class="fa-solid fa-cloud-arrow-up"></i> Subir imagen</button>
+                    <button class="btn-toolbar primary" onclick="openNewFolderModal()" title="Crear una nueva carpeta de proyecto"><i class="fa-solid fa-folder-plus"></i> Crear carpeta</button>
+                </div>
+            </div>
+            <div id="selection-bar" class="selection-bar">
+                <span id="selected-count">0 seleccionadas</span>
+                <button onclick="deleteSelected()"><i class="fa-solid fa-trash-can"></i> Eliminar</button>
+                <button onclick="clearSelection()">Cancelar</button>
+            </div>
+            <div id="photo-grid" class="photo-grid"></div>
+            <div id="empty-state" class="gallery-empty" style="display:none;">
+                <i class="fa-regular fa-images"></i>
+                <h3>Selecciona un proyecto o sube fotos</h3>
+                <p>Crea una carpeta y empieza a añadir imágenes</p>
+            </div>
+        </main>
+    </div>
+
+    <input type="file" id="file-input" accept="image/*" multiple style="display:none" onchange="handleFileUpload(event)">
+
+    <!-- New Folder Modal -->
+    <div id="folder-modal" class="modal-overlay-local">
+        <div class="modal-box">
+            <h3 id="folder-modal-title">Nueva carpeta</h3>
+            <p id="folder-modal-desc">Introduce el nombre del proyecto</p>
+            <input type="text" id="folder-name-input" placeholder="Nombre del proyecto" autocomplete="off">
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('folder-modal')">Cancelar</button>
+                <button class="btn btn-primary" id="folder-save-btn" onclick="saveFolder()">Crear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prompt Modal -->
+    <div id="prompt-modal" class="modal-overlay-local">
+        <div class="modal-box" style="max-width: 560px;">
+            <h3>Editar prompt de IA</h3>
+            <p>Define el prompt utilizado para generar estas imágenes con IA</p>
+            <textarea id="prompt-input" style="width:100%;min-height:100px;padding:12px;border:1px solid var(--color-border);font-family:var(--font-body);font-size:0.85rem;outline:none;resize:vertical;" placeholder="Describe el estilo y composición de las imágenes..."></textarea>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('prompt-modal')">Cancelar</button>
+                <button class="btn btn-primary" onclick="savePrompt()">Guardar prompt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox-overlay">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-nav prev" onclick="navLightbox(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="lightbox-nav next" onclick="navLightbox(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" class="lightbox-image" src="" alt="">
+            <div class="lightbox-sidebar">
+                <h4 id="lightbox-name"></h4>
+                <div>
+                    <label>Nombre del archivo</label>
+                    <input type="text" id="lightbox-filename" onchange="updateLightboxMeta()">
+                </div>
+                <div>
+                    <label>Prompt de IA</label>
+                    <textarea id="lightbox-prompt" onchange="updateLightboxMeta()" placeholder="Prompt usado para generar esta imagen..."></textarea>
+                </div>
+                <div>
+                    <label>Fecha</label>
+                    <p id="lightbox-date" style="font-size:0.8rem;opacity:0.6;"></p>
+                </div>
+                <button class="btn btn-outline" style="border-color:rgba(255,255,255,0.3);color:#fff;width:100%;margin-top:auto;" onclick="deleteCurrentPhoto()"><i class="fa-solid fa-trash-can"></i> Eliminar foto</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script>
+        i18n.init();
+    </script>
+    <script src="app.js"></script>
+    <script>
+        const STORAGE_KEY = 'xaro_gallery';
+        let state = { folders: [], photos: [], currentFolderId: null, selectedIds: [], lightboxIndex: -1 };
+
+        function loadState() {
+            try { const d = localStorage.getItem(STORAGE_KEY); if (d) state = JSON.parse(d); } catch(e) {}
+            if (!state.folders) state.folders = [];
+            if (!state.photos) state.photos = [];
+            if (!state.currentFolderId) state.currentFolderId = null;
+            if (!state.selectedIds) state.selectedIds = [];
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ folders: state.folders, photos: state.photos, currentFolderId: state.currentFolderId }));
+        }
+
+        function generateId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+        /* Folders */
+        function renderFolders() {
+            const list = document.getElementById('folder-list');
+            list.innerHTML = '';
+            state.folders.forEach(f => {
+                const count = state.photos.filter(p => p.folderId === f.id).length;
+                const div = document.createElement('div');
+                div.className = 'project-folder' + (state.currentFolderId === f.id ? ' active' : '');
+                div.innerHTML = `
+                    <i class="fa-solid fa-folder"></i>
+                    <span class="folder-name">${escapeHtml(f.name)}</span>
+                    <span class="folder-count">${count}</span>
+                    <span class="folder-actions">
+                        <button class="folder-action-btn" onclick="event.stopPropagation();renameFolder('${f.id}')" title="Renombrar"><i class="fa-solid fa-pen"></i></button>
+                        <button class="folder-action-btn delete" onclick="event.stopPropagation();deleteFolder('${f.id}')" title="Eliminar"><i class="fa-solid fa-trash-can"></i></button>
+                    </span>
+                `;
+                div.onclick = () => selectFolder(f.id);
+                list.appendChild(div);
+            });
+            document.getElementById('folder-count-label').textContent = state.folders.length + ' carp' + (state.folders.length === 1 ? 'eta' : 'etas');
+        }
+
+        function selectFolder(id) {
+            state.currentFolderId = id;
+            saveState();
+            renderFolders();
+            renderPhotos();
+            updateToolbar();
+        }
+
+        function openNewFolderModal(editId) {
+            document.getElementById('folder-modal').dataset.editId = editId || '';
+            document.getElementById('folder-modal-title').textContent = editId ? 'Renombrar carpeta' : 'Nueva carpeta';
+            document.getElementById('folder-modal-desc').textContent = editId ? 'Introduce el nuevo nombre' : 'Introduce el nombre del proyecto';
+            document.getElementById('folder-name-input').value = editId ? (state.folders.find(f => f.id === editId)?.name || '') : '';
+            document.getElementById('folder-save-btn').textContent = editId ? 'Guardar' : 'Crear';
+            document.getElementById('folder-modal').classList.add('open');
+            setTimeout(() => document.getElementById('folder-name-input').focus(), 100);
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+        function saveFolder() {
+            const name = document.getElementById('folder-name-input').value.trim();
+            if (!name) return;
+            const editId = document.getElementById('folder-modal').dataset.editId;
+            if (editId) {
+                const f = state.folders.find(x => x.id === editId);
+                if (f) f.name = name;
+            } else {
+                state.folders.push({ id: generateId(), name, createdAt: new Date().toISOString() });
+            }
+            saveState();
+            renderFolders();
+            closeModal('folder-modal');
+        }
+
+        function renameFolder(id) { openNewFolderModal(id); }
+
+        function deleteFolder(id) {
+            if (!confirm('¿Eliminar esta carpeta y todas sus fotos?')) return;
+            state.photos = state.photos.filter(p => p.folderId !== id);
+            state.folders = state.folders.filter(f => f.id !== id);
+            if (state.currentFolderId === id) state.currentFolderId = null;
+            saveState();
+            renderFolders();
+            renderPhotos();
+            updateToolbar();
+        }
+
+        /* Photos */
+        function renderPhotos() {
+            const grid = document.getElementById('photo-grid');
+            const empty = document.getElementById('empty-state');
+            grid.innerHTML = '';
+            let photos = state.currentFolderId ? state.photos.filter(p => p.folderId === state.currentFolderId) : state.photos;
+            photos.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            
+            if (photos.length === 0) {
+                empty.style.display = 'flex';
+                grid.style.display = 'none';
+                return;
+            }
+            empty.style.display = 'none';
+            grid.style.display = 'grid';
+
+            photos.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'photo-card' + (state.selectedIds.includes(p.id) ? ' selected' : '');
+                card.dataset.id = p.id;
+                card.innerHTML = `
+                    <div class="photo-check"><i class="fa-solid fa-check"></i></div>
+                    <img class="photo-thumb" src="${escapeHtml(p.dataUrl || p.url)}" alt="${escapeHtml(p.name)}" loading="lazy">
+                    <div class="photo-info">
+                        <div class="photo-name">${escapeHtml(p.name)}</div>
+                        <div class="photo-date">${new Date(p.createdAt).toLocaleDateString()}</div>
+                    </div>
+                `;
+                card.onclick = (e) => {
+                    if (e.ctrlKey || e.metaKey) { toggleSelect(p.id); return; }
+                    openLightbox(p.id);
+                };
+                grid.appendChild(card);
+            });
+            document.getElementById('photo-count-label').textContent = photos.length + ' foto' + (photos.length === 1 ? '' : 's');
+        }
+
+        function handleFileUpload(event) {
+            const files = event.target.files;
+            if (!files.length) return;
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    state.photos.push({
+                        id: generateId(),
+                        folderId: state.currentFolderId,
+                        name: file.name,
+                        dataUrl: e.target.result,
+                        prompt: '',
+                        createdAt: new Date().toISOString()
+                    });
+                    saveState();
+                    renderPhotos();
+                    renderFolders();
+                    updateToolbar();
+                };
+                reader.readAsDataURL(file);
+            });
+            event.target.value = '';
+        }
+
+        function deleteSelected() {
+            if (!state.selectedIds.length || !confirm('¿Eliminar ' + state.selectedIds.length + ' foto(s)?')) return;
+            state.photos = state.photos.filter(p => !state.selectedIds.includes(p.id));
+            state.selectedIds = [];
+            saveState();
+            renderPhotos();
+            renderFolders();
+            updateSelectionBar();
+        }
+
+        function toggleSelect(id) {
+            const idx = state.selectedIds.indexOf(id);
+            if (idx > -1) state.selectedIds.splice(idx, 1);
+            else state.selectedIds.push(id);
+            updateSelectionBar();
+            renderPhotos();
+        }
+
+        function clearSelection() { state.selectedIds = []; updateSelectionBar(); renderPhotos(); }
+        function updateSelectionBar() {
+            const bar = document.getElementById('selection-bar');
+            const count = state.selectedIds.length;
+            bar.classList.toggle('show', count > 0);
+            document.getElementById('selected-count').textContent = count + ' seleccionada' + (count === 1 ? '' : 's');
+        }
+
+        /* Lightbox */
+        function openLightbox(id) {
+            const photos = state.currentFolderId ? state.photos.filter(p => p.folderId === state.currentFolderId) : state.photos;
+            const idx = photos.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            state.lightboxIndex = idx;
+            renderLightbox(photos);
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderLightbox(photos) {
+            const p = photos[state.lightboxIndex];
+            if (!p) return;
+            document.getElementById('lightbox-img').src = p.dataUrl || p.url;
+            document.getElementById('lightbox-name').textContent = p.name;
+            document.getElementById('lightbox-filename').value = p.name;
+            document.getElementById('lightbox-prompt').value = p.prompt || '';
+            document.getElementById('lightbox-date').textContent = new Date(p.createdAt).toLocaleString();
+        }
+
+        function navLightbox(dir) {
+            const photos = state.currentFolderId ? state.photos.filter(p => p.folderId === state.currentFolderId) : state.photos;
+            state.lightboxIndex = (state.lightboxIndex + dir + photos.length) % photos.length;
+            renderLightbox(photos);
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightboxMeta() {
+            const photos = state.currentFolderId ? state.photos.filter(p => p.folderId === state.currentFolderId) : state.photos;
+            const p = photos[state.lightboxIndex];
+            if (!p) return;
+            p.name = document.getElementById('lightbox-filename').value;
+            p.prompt = document.getElementById('lightbox-prompt').value;
+            saveState();
+            renderPhotos();
+        }
+
+        function deleteCurrentPhoto() {
+            if (!confirm('¿Eliminar esta foto?')) return;
+            const photos = state.currentFolderId ? state.photos.filter(p => p.folderId === state.currentFolderId) : state.photos;
+            const p = photos[state.lightboxIndex];
+            if (!p) return;
+            state.photos = state.photos.filter(x => x.id !== p.id);
+            saveState();
+            closeLightbox();
+            renderPhotos();
+            renderFolders();
+        }
+
+        /* Prompt */
+        let promptValue = '';
+        function openPromptModal() { document.getElementById('prompt-input').value = promptValue; document.getElementById('prompt-modal').classList.add('open'); }
+        function savePrompt() { promptValue = document.getElementById('prompt-input').value; closeModal('prompt-modal'); }
+
+        /* Toolbar */
+        function updateToolbar() {
+            const title = document.getElementById('current-folder-title');
+            if (state.currentFolderId) {
+                const f = state.folders.find(x => x.id === state.currentFolderId);
+                title.textContent = f ? f.name : 'Todas las fotos';
+            } else {
+                title.textContent = 'Todas las fotos';
+            }
+        }
+
+        function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+        /* Mobile menu */
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggle = document.getElementById('menu-toggle');
+            const menu = document.getElementById('nav-menu');
+            if (toggle && menu) {
+                toggle.onclick = () => { toggle.classList.toggle('active'); menu.classList.toggle('active'); };
+                menu.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => { toggle.classList.remove('active'); menu.classList.remove('active'); }));
+            }
+            loadState();
+            renderFolders();
+            renderPhotos();
+            updateToolbar();
+            updateSelectionBar();
+        });
+
+        /* Keyboard navigation */
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') { closeLightbox(); closeModal('folder-modal'); closeModal('prompt-modal'); }
+            if (e.key === 'ArrowLeft' && document.getElementById('lightbox').classList.contains('open')) navLightbox(-1);
+            if (e.key === 'ArrowRight' && document.getElementById('lightbox').classList.contains('open')) navLightbox(1);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xaro Pinto | Todas las Propiedades</title>
+    <meta name="description" content="Explora todas nuestras propiedades en venta y alquiler en Pego, Monte Pego y la Marina Alta con Xaro Pinto Inmobiliaria.">
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo-link" id="logo-nav">
+                <img src="assets/logo.png" alt="Xaro Pinto Inmobiliaria" class="logo-img">
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="index.html#inicio" class="nav-link" data-i18n="nav.inicio">Inicio</a></li>
+                    <li><a href="propiedades.html" class="nav-link active" data-i18n="nav.propiedades">Propiedades</a></li>
+                    <li><a href="index.html#quienes-somos" class="nav-link" data-i18n="nav.conocenos">Conócenos</a></li>
+                    <li><a href="index.html#servicios" class="nav-link" data-i18n="nav.servicios">Servicios</a></li>
+                    <li><a href="galeria.html" class="nav-link">Galería</a></li>
+                    <li><a href="contacto.html" class="nav-link nav-btn-mobile" data-i18n="nav.contactar">Contactar</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="lang-switcher">
+                    <button class="lang-toggle active" data-lang="es" onclick="i18n.switchLang('es')">ES</button>
+                    <span class="lang-sep">|</span>
+                    <button class="lang-toggle" data-lang="en" onclick="i18n.switchLang('en')">EN</button>
+                </div>
+                <a href="contacto.html" class="btn btn-secondary nav-btn-desktop" data-i18n="nav.contactar">Contactar</a>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" data-i18n-aria="aria.menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding-top: 75px;">
+        <!-- All Properties Section -->
+        <section id="propiedades" class="properties-section" style="padding-top: 15px; padding-bottom: 40px;">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 25px; padding-bottom: 15px;">
+                    <div>
+                        <span class="section-tag" data-i18n="propiedades.all_tag">Nuestras Propiedades</span>
+                        <h1 class="section-title" data-i18n="propiedades.all_title">Todas las Propiedades</h1>
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all" data-i18n="propiedades.filter_all">Todas</button>
+                        <button class="filter-btn" data-filter="apartment" data-i18n="propiedades.filter_apartment">Pisos y Apartamentos</button>
+                        <button class="filter-btn" data-filter="penthouse" data-i18n="propiedades.filter_penthouse">Áticos</button>
+                        <button class="filter-btn" data-filter="rustic" data-i18n="propiedades.filter_rustic">Casas de Campo</button>
+                    </div>
+                </div>
+
+                <!-- Barra de búsqueda avanzada (Sticky & Collapsible) -->
+                <div class="filters-container" id="filters-container">
+                    <div class="filters-toggle-header" id="toggle-filters-header" tabindex="0">
+                        <span class="filters-toggle-title" data-i18n="propiedades.filters_title"><i class="fa-solid fa-sliders" style="margin-right: 8px;"></i> Filtros Avanzados</span>
+                        <button id="toggle-filters-btn" class="btn-text" style="padding: 0; font-size: 0.75rem; color: var(--color-text-light);">
+                            <span id="toggle-filters-text" data-i18n="propiedades.filters_toggle">Mostrar</span> <i class="fa-solid fa-chevron-down" id="toggle-filters-icon" style="margin-left: 5px;"></i>
+                        </button>
+                    </div>
+                    <div class="advanced-filters collapsed" id="advanced-filters">
+                    <div class="filter-group" style="flex: 2; min-width: 250px;">
+                        <label for="search-text" data-i18n="propiedades.filter_keyword">Palabra clave o Referencia</label>
+                        <input type="text" id="search-text" class="filter-input" placeholder="Ej. piscina, vistas, 8046...">
+                    </div>
+                    <div class="filter-group">
+                        <label for="search-location" data-i18n="propiedades.filter_location">Localidad</label>
+                        <select id="search-location" class="filter-input">
+                            <option value="">Todas las zonas</option>
+                            <option value="pego">Pego / Centro</option>
+                            <option value="monte pego">Monte Pego</option>
+                            <option value="gallinera">Vall de Gallinera</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="search-beds" data-i18n="propiedades.filter_beds">Habitaciones</label>
+                        <select id="search-beds" class="filter-input">
+                            <option value="0">Indiferente</option>
+                            <option value="1">1 o más</option>
+                            <option value="2">2 o más</option>
+                            <option value="3">3 o más</option>
+                            <option value="4">4 o más</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="search-baths" data-i18n="propiedades.filter_baths">Baños</label>
+                        <select id="search-baths" class="filter-input">
+                            <option value="0">Indiferente</option>
+                            <option value="1">1 o más</option>
+                            <option value="2">2 o más</option>
+                            <option value="3">3 o más</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="search-price-max" data-i18n="propiedades.filter_price">Precio máx.</label>
+                        <select id="search-price-max" class="filter-input">
+                            <option value="9999999">Sin límite</option>
+                            <option value="100000">100.000 €</option>
+                            <option value="150000">150.000 €</option>
+                            <option value="200000">200.000 €</option>
+                            <option value="300000">300.000 €</option>
+                            <option value="500000">500.000 €</option>
+                        </select>
+                    </div>
+                    <div class="filter-actions" style="display: flex; gap: 10px; align-items: flex-end;">
+                        <button class="btn btn-outline filter-reset-btn" id="btn-reset-filters" title="Limpiar todos los filtros" style="padding: 12px 20px; height: 45px;"><i class="fa-solid fa-rotate-left"></i></button>
+                        <button class="btn btn-primary filter-search-btn" id="btn-search-properties" data-i18n="propiedades.filter_search"><i class="fa-solid fa-magnifying-glass" style="margin-right: 8px;"></i>Buscar</button>
+                    </div>
+                </div>
+                </div>
+
+                <div class="results-info" style="margin-bottom: 20px; font-size: 0.9rem; color: var(--color-text-light); font-weight: 500;">
+                    <span id="results-count" class="results-count" data-i18n="propiedades.results_all">Mostrando todas las propiedades</span>
+                </div>
+
+                <div id="no-results-msg" class="no-results-msg hidden" style="text-align: center; padding: 60px 20px; background-color: var(--color-bg); border: 1px dashed var(--color-border); grid-column: 1 / -1;">
+                    <i class="fa-regular fa-face-frown-open" style="font-size: 2.5rem; color: var(--color-primary); margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 10px; font-weight: 500;" data-i18n="propiedades.no_results_title">No hay resultados</h3>
+                    <p style="color: var(--color-text-light); margin-bottom: 25px;" data-i18n="propiedades.no_results_text">No hemos encontrado propiedades que coincidan exactamente con tu búsqueda.<br>Prueba a eliminar algún filtro o ampliar los rangos.</p>
+                    <button class="btn btn-outline" onclick="document.getElementById('btn-reset-filters').click()" data-i18n="propiedades.ver_todas">Ver todas las propiedades</button>
+                </div>
+
+                <!-- Custom Minimalist Property Cards -->
+                <div class="properties-grid" id="properties-grid">
+                    
+                    <!-- Property 1: Ref. 8046 - Casa de Campo en Benirrama -->
+                    <div class="property-card" data-category="rustic">
+                        <div class="property-image-container">
+                            <div class="property-card-vector vector-rustic">
+                                <i class="fa-solid fa-wheat-awn card-vector-icon"></i>
+                                <span class="vector-caption">Rodeada de Naturaleza</span>
+                            </div>
+                            <span class="property-badge badge-exclusive" data-i18n="propiedades.badge_exclusive">Exclusiva</span>
+                            <span class="property-status status-sale" data-i18n="propiedades.status_sale">En Venta</span>
+                        </div>
+                        <div class="property-info">
+                            <span class="property-location">Benirrama, Vall de Gallinera</span>
+                            <h3 class="property-title" data-i18n="propiedad_8046_title">Casa de Campo a 10 min de Pego</h3>
+                            <p class="property-desc" data-i18n="propiedad_8046_desc">Preciosa casa rústica rodeada de tranquilidad absoluta y naturaleza, con impresionantes vistas al valle. Ideal para desconectar.</p>
+                            <div class="property-specs">
+                                <span>3 Hab</span>
+                                <span>·</span>
+                                <span>2 Baños</span>
+                                <span>·</span>
+                                <span>150 m²</span>
+                            </div>
+                            <div class="property-footer">
+                                <div class="property-price-container">
+                                    <span class="property-price">139.000 €</span>
+                                    <span class="property-price-old">149.000 €</span>
+                                </div>
+                                <span class="property-ref">Ref. 8046</span>
+                            </div>
+                            <div class="property-card-actions">
+                                <a href="contacto.html" class="btn btn-secondary btn-full btn-card-action" data-i18n="propiedades.cta">Me interesa</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property 2: Ref. 7450 - Apartamento en Pego -->
+                    <div class="property-card" data-category="apartment">
+                        <div class="property-image-container">
+                            <div class="property-card-vector vector-apartment">
+                                <i class="fa-solid fa-building card-vector-icon"></i>
+                                <span class="vector-caption">Luz y Ubicación</span>
+                            </div>
+                            <span class="property-badge badge-new" data-i18n="propiedades.badge_new">A estrenar</span>
+                            <span class="property-status status-sale" data-i18n="propiedades.status_sale">En Venta</span>
+                        </div>
+                        <div class="property-info">
+                            <span class="property-location">Casco Urbano, Pego</span>
+                            <h3 class="property-title" data-i18n="propiedad_7450_title">Apartamento Vista Mar y Rentabilidad</h3>
+                            <p class="property-desc" data-i18n="propiedad_7450_desc">Precioso apartamento muy luminoso con amplias terrazas, vistas despejadas y un excelente potencial de rentabilidad real.</p>
+                            <div class="property-specs">
+                                <span>3 Hab</span>
+                                <span>·</span>
+                                <span>2 Baños</span>
+                                <span>·</span>
+                                <span>104 m²</span>
+                            </div>
+                            <div class="property-footer">
+                                <div class="property-price-container">
+                                    <span class="property-price">263.000 €</span>
+                                </div>
+                                <span class="property-ref">Ref. 7450</span>
+                            </div>
+                            <div class="property-card-actions">
+                                <a href="contacto.html" class="btn btn-secondary btn-full btn-card-action" data-i18n="propiedades.cta">Me interesa</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property 3: Ref. 8722 - Piso en Pego -->
+                    <div class="property-card" data-category="apartment">
+                        <div class="property-image-container">
+                            <div class="property-card-vector vector-piso">
+                                <i class="fa-solid fa-house-chimney card-vector-icon"></i>
+                                <span class="vector-caption">Alta Rentabilidad</span>
+                            </div>
+                            <span class="property-badge badge-exclusive" data-i18n="propiedades.badge_exclusive">Exclusiva</span>
+                            <span class="property-status status-sale" data-i18n="propiedades.status_sale">En Venta</span>
+                        </div>
+                        <div class="property-info">
+                            <span class="property-location">Centro de Pego</span>
+                            <h3 class="property-title" data-i18n="propiedad_8722_title">Planta Baja con Gran Potencial</h3>
+                            <p class="property-desc" data-i18n="propiedad_8722_desc">Estupendo piso en planta baja con alta demanda de alquiler en Pego. Perfecto como inversión o primera vivienda cómoda.</p>
+                            <div class="property-specs">
+                                <span>3 Hab</span>
+                                <span>·</span>
+                                <span>1 Baño</span>
+                                <span>·</span>
+                                <span>131 m²</span>
+                            </div>
+                            <div class="property-footer">
+                                <div class="property-price-container">
+                                    <span class="property-price">126.000 €</span>
+                                </div>
+                                <span class="property-ref">Ref. 8722</span>
+                            </div>
+                            <div class="property-card-actions">
+                                <a href="contacto.html" class="btn btn-secondary btn-full btn-card-action" data-i18n="propiedades.cta">Me interesa</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property 4: Ref. 6856 - Ático en Pego -->
+                    <div class="property-card" data-category="penthouse">
+                        <div class="property-image-container">
+                            <div class="property-card-vector vector-duplex">
+                                <i class="fa-solid fa-cubes card-vector-icon"></i>
+                                <span class="vector-caption">Ático Dúplex Elegante</span>
+                            </div>
+                            <span class="property-badge badge-exclusive" data-i18n="propiedades.badge_exclusive">Exclusiva</span>
+                            <span class="property-status status-sale" data-i18n="propiedades.status_sale">En Venta</span>
+                        </div>
+                        <div class="property-info">
+                            <span class="property-location">Zona Residencial, Pego</span>
+                            <h3 class="property-title" data-i18n="propiedad_6856_title">Ático Dúplex con Terrazas</h3>
+                            <p class="property-desc" data-i18n="propiedad_6856_desc">Espectacular ático dúplex con gran terraza privada y vistas abiertas en Pego. Listo para entrar a vivir y disfrutar.</p>
+                            <div class="property-specs">
+                                <span>2 Hab</span>
+                                <span>·</span>
+                                <span>2 Baños</span>
+                                <span>·</span>
+                                <span>169 m²</span>
+                            </div>
+                            <div class="property-footer">
+                                <div class="property-price-container">
+                                    <span class="property-price">210.000 €</span>
+                                    <span class="property-price-old">219.000 €</span>
+                                </div>
+                                <span class="property-ref">Ref. 6856</span>
+                            </div>
+                            <div class="property-card-actions">
+                                <a href="contacto.html" class="btn btn-secondary btn-full btn-card-action" data-i18n="propiedades.cta">Me interesa</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property 5: Ref. 7591 - Ático en Pego -->
+                    <div class="property-card" data-category="penthouse">
+                        <div class="property-image-container">
+                            <div class="property-card-vector vector-penthouse">
+                                <i class="fa-solid fa-cloud-sun card-vector-icon"></i>
+                                <span class="vector-caption">Vistas 360º al Mar</span>
+                            </div>
+                            <span class="property-badge badge-new" data-i18n="propiedades.badge_new">A estrenar</span>
+                            <span class="property-status status-sale" data-i18n="propiedades.status_sale">En Venta</span>
+                        </div>
+                        <div class="property-info">
+                            <span class="property-location">Pego Centro</span>
+                            <h3 class="property-title" data-i18n="propiedad_7591_title">Ático Dúplex Terrazas Vistas 360º</h3>
+                            <p class="property-desc" data-i18n="propiedad_7591_desc">Extraordinaria vivienda con terrazas y vistas espectaculares de 360 grados al mar y la montaña. Gran oportunidad.</p>
+                            <div class="property-specs">
+                                <span>3 Hab</span>
+                                <span>·</span>
+                                <span>2 Baños</span>
+                                <span>·</span>
+                                <span>135 m²</span>
+                            </div>
+                            <div class="property-footer">
+                                <div class="property-price-container">
+                                    <span class="property-price">389.000 €</span>
+                                </div>
+                                <span class="property-ref">Ref. 7591</span>
+                            </div>
+                            <div class="property-card-actions">
+                                <a href="contacto.html" class="btn btn-secondary btn-full btn-card-action" data-i18n="propiedades.cta">Me interesa</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property 6: Ref. 2539 - Ático en Monte Pego -->
+                    <div class="property-card" data-category="penthouse">
+                        <div class="property-image-container">
+                            <div class="property-card-vector vector-montepego">
+                                <i class="fa-solid fa-mountain-sun card-vector-icon"></i>
+                                <span class="vector-caption">Gran Terraza Panorámica</span>
+                            </div>
+                            <span class="property-badge badge-new" data-i18n="propiedades.badge_novelty">Novedad</span>
+                            <span class="property-status status-sale" data-i18n="propiedades.status_sale">En Venta</span>
+                        </div>
+                        <div class="property-info">
+                            <span class="property-location">Monte Pego</span>
+                            <h3 class="property-title" data-i18n="propiedad_2539_title">Ático con Terraza y Vistas al Mar</h3>
+                            <p class="property-desc" data-i18n="propiedad_2539_desc">Exclusivo ático con enorme terraza panorámica y vistas únicas a la bahía y el parque natural en Monte Pego.</p>
+                            <div class="property-specs">
+                                <span>3 Hab</span>
+                                <span>·</span>
+                                <span>2 Baños</span>
+                                <span>·</span>
+                                <span>109 m²</span>
+                            </div>
+                            <div class="property-footer">
+                                <div class="property-price-container">
+                                    <span class="property-price">295.000 €</span>
+                                </div>
+                                <span class="property-ref">Ref. 2539</span>
+                            </div>
+                            <div class="property-card-actions">
+                                <a href="contacto.html" class="btn btn-secondary btn-full btn-card-action" data-i18n="propiedades.cta">Me interesa</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="assets/logo.png" alt="Xaro Pinto Logo" class="footer-logo">
+                    <p class="footer-brand-desc" data-i18n="footer.desc">Tu asesora inmobiliaria local de total confianza en Pego y toda la comarca de la Marina Alta.</p>
+                    <div class="footer-accreditations">
+                        <span class="accred-badge">RAICV <strong>Nº 3261</strong></span>
+                        <span class="accred-badge">Colaborador de <strong>Baerz & Co</strong></span>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/xaropinto" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/xaropinto" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-i18n="footer.nav_title">Navegación</h4>
+                    <ul>
+                        <li><a href="index.html#inicio" data-i18n="nav.inicio">Inicio</a></li>
+                        <li><a href="propiedades.html" data-i18n="nav.propiedades">Propiedades</a></li>
+                        <li><a href="index.html#quienes-somos" data-i18n="nav.conocenos">Conócenos</a></li>
+                        <li><a href="index.html#servicios" data-i18n="nav.servicios">Servicios</a></li>
+                        <li><a href="contacto.html" data-i18n="nav.contactar">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-i18n="footer.zones_title">Zonas de Interés</h4>
+                    <ul>
+                        <li><a href="#">Pego Centro</a></li>
+                        <li><a href="#">Monte Pego</a></li>
+                        <li><a href="#">Vall de Gallinera</a></li>
+                        <li><a href="#">Adsubia / L'Atzúbia</a></li>
+                        <li><a href="#">El Vergel / Els Poblets</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4 data-i18n="footer.contact_title">Contacto</h4>
+                    <p><i class="fa-solid fa-phone"></i> +34 622 483 231</p>
+                    <p><i class="fa-solid fa-envelope"></i> info@xaropinto.com</p>
+                    <p><i class="fa-solid fa-location-dot"></i> C/ Major, 16, 4º, 10ª, Pego (Alicante)</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2026 Xaro Pinto Inmobiliaria. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="#" class="legal-trigger" data-modal="modal-legal" data-i18n="footer.legal">Aviso Legal</a>
+                    <a href="#" class="legal-trigger" data-modal="modal-privacidad" data-i18n="footer.privacy">Política de Privacidad</a>
+                    <a href="#" class="legal-trigger" data-modal="modal-cookies" data-i18n="footer.cookies">Política de Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals Legal (Minimal versions for inner pages to avoid duplicating everything, or full if needed. Will include just the overlay elements and script will handle) -->
+    <!-- Modal Aviso Legal -->
+    <div id="modal-legal" class="modal-overlay">
+        <div class="modal-container legal-modal-container">
+            <button class="modal-close close-legal-modal" aria-label="Cerrar modal">&times;</button>
+            <h3 class="modal-title">Aviso Legal</h3>
+            <div class="legal-content">
+                <p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSI-CE), se exponen los siguientes datos identificativos del titular del sitio web...</p>
+                <p><strong>Titular:</strong> Xaro Pinto (Inmobiliaria Xaro Pinto)<br>
+                <strong>Dirección de Oficina:</strong> C/ Major, 16, 4º, 10ª, 03780 Pego (Alicante)<br>
+                <strong>Teléfono:</strong> +34 622 483 231<br>
+                <strong>Email:</strong> info@xaropinto.com</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Javascript -->
+    <script src="i18n.js"></script>
+    <script>i18n.init();</script>
+    <script src="app.js?v=2"></script>
+</body>
+</html>

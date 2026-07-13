@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xaro Pinto | Contactar</title>
+    <meta name="description" content="Contacta con Xaro Pinto Inmobiliaria en Pego y la Marina Alta.">
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css?v=3">
+    <style>
+        .shortcut-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(39, 28, 26, 0.05);
+            border-color: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo-link" id="logo-nav">
+                <img src="assets/logo.png" alt="Xaro Pinto Inmobiliaria" class="logo-img">
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="index.html" class="nav-link" data-i18n="nav.inicio">Inicio</a></li>
+                    <li><a href="propiedades.html" class="nav-link" data-i18n="nav.propiedades">Propiedades</a></li>
+                    <li><a href="index.html#quienes-somos" class="nav-link" data-i18n="nav.conocenos">Conócenos</a></li>
+                    <li><a href="index.html#servicios" class="nav-link" data-i18n="nav.servicios">Servicios</a></li>
+                    <li><a href="galeria.html" class="nav-link">Galería</a></li>
+                    <li><a href="contacto.html" class="nav-link active nav-btn-mobile" data-i18n="nav.contactar">Contactar</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="lang-switcher">
+                    <button class="lang-toggle active" data-lang="es" onclick="i18n.switchLang('es')">ES</button>
+                    <span class="lang-sep">|</span>
+                    <button class="lang-toggle" data-lang="en" onclick="i18n.switchLang('en')">EN</button>
+                </div>
+                <a href="contacto.html" class="btn btn-secondary nav-btn-desktop" data-i18n="nav.contactar">Contactar</a>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" data-i18n-aria="aria.menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding-top: 100px;">
+        <!-- Contact Header Section -->
+        <section class="properties-section" style="padding-top: 40px; padding-bottom: 40px; text-align: center;">
+            <div class="container">
+                <div style="display: flex; justify-content: center;">
+                    <span class="section-tag" style="justify-content: center;" data-i18n="contacto.page_tag">Hablemos</span>
+                </div>
+                <h1 class="section-title" data-i18n="contacto.page_title">¿Listo para dar el siguiente paso?</h1>
+                <p class="contact-lead" style="max-width: 600px; margin: 0 auto; color: var(--color-text-light);" data-i18n="contacto.page_lead">Estoy a tu entera disposición. Rellena el formulario o utiliza los atajos rápidos para contactarme directamente.</p>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section class="contact-section" style="padding-top: 0; padding-bottom: 80px;">
+            <div class="container" style="max-width: 800px;">
+                <div class="form-container" style="background-color: var(--color-white); border: 1px solid var(--color-border); padding: 40px; box-shadow: 0 15px 30px rgba(39, 28, 26, 0.05);">
+                    <form id="contact-form" class="interactive-form">
+                        <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="form-name" style="display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--color-text-light); margin-bottom: 8px;" data-i18n="contacto.form_name">Nombre completo *</label>
+                                <input type="text" id="form-name" required placeholder="Tu nombre" style="width: 100%; padding: 15px; border: 1px solid var(--color-border); background-color: var(--color-bg); font-family: var(--font-body); font-size: 0.9rem;" data-i18n="contacto.form_name_placeholder">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="form-phone" style="display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--color-text-light); margin-bottom: 8px;" data-i18n="contacto.form_phone">Teléfono *</label>
+                                <input type="tel" id="form-phone" required placeholder="Tu teléfono" style="width: 100%; padding: 15px; border: 1px solid var(--color-border); background-color: var(--color-bg); font-family: var(--font-body); font-size: 0.9rem;" data-i18n="contacto.form_phone_placeholder">
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label for="form-email" style="display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--color-text-light); margin-bottom: 8px;" data-i18n="contacto.form_email">Correo electrónico *</label>
+                                <input type="email" id="form-email" required placeholder="tu@email.com" style="width: 100%; padding: 15px; border: 1px solid var(--color-border); background-color: var(--color-bg); font-family: var(--font-body); font-size: 0.9rem;" data-i18n="contacto.form_email_placeholder">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label for="form-interest" style="display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--color-text-light); margin-bottom: 8px;" data-i18n="contacto.form_interest_label">¿En qué estás interesado? *</label>
+                            <select id="form-interest" required style="width: 100%; padding: 15px; border: 1px solid var(--color-border); background-color: var(--color-bg); font-family: var(--font-body); font-size: 0.9rem; appearance: none;">
+                                <option value="" disabled selected data-i18n="contacto.form_select_placeholder">Selecciona una opción</option>
+                                <option value="buy" data-i18n="contacto.form_option_buy">Comprar una vivienda</option>
+                                <option value="sell" data-i18n="contacto.form_option_sell">Vender mi propiedad</option>
+                                <option value="rent" data-i18n="contacto.form_option_rent">Alquilar una casa</option>
+                                <option value="info" data-i18n="contacto.form_option_info">Consulta general</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 25px;">
+                            <label for="form-message" style="display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--color-text-light); margin-bottom: 8px;" data-i18n="contacto.form_message_label">Mensaje</label>
+                            <textarea id="form-message" rows="5" placeholder="Cuéntame un poco más sobre lo que buscas..." style="width: 100%; padding: 15px; border: 1px solid var(--color-border); background-color: var(--color-bg); font-family: var(--font-body); font-size: 0.9rem; resize: vertical;" data-i18n="contacto.form_message_placeholder"></textarea>
+                        </div>
+
+                        <div class="form-agreement" style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 30px;">
+                            <input type="checkbox" id="form-privacy" required style="margin-top: 5px;">
+                            <label for="form-privacy" style="font-size: 0.8rem; color: var(--color-text-light);" data-i18n="contacto.form_privacy">Acepto la política de privacidad y el tratamiento de mis datos personales de acuerdo con la LOPD.</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-submit" id="btn-submit-form" style="width: 100%; padding: 18px; font-size: 0.9rem;" data-i18n="contacto.form_submit">
+                            <span>Enviar Mensaje</span> <i class="fa-solid fa-paper-plane" style="margin-left: 8px;"></i>
+                        </button>
+                        
+                        <div id="form-status-message" class="form-status" style="margin-top: 20px; padding: 15px; font-size: 0.9rem; border-radius: var(--border-radius-sm); display: none;"></div>
+                    </form>
+                </div>
+                
+                <!-- Simplified Shortcuts -->
+                <div class="contact-shortcuts" style="margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center;">
+                    <a href="tel:+34622483231" class="shortcut-card" style="padding: 25px 20px; border: 1px solid var(--color-border); background-color: var(--color-white); transition: all 0.3s ease; text-decoration: none;">
+                        <i class="fa-solid fa-phone" style="font-size: 1.8rem; color: var(--color-primary); margin-bottom: 15px; display: block;"></i>
+                        <h4 style="font-size: 1rem; color: var(--color-text); margin-bottom: 5px;" data-i18n="contacto.shortcut_call">Llamar</h4>
+                        <p style="font-size: 0.85rem; color: var(--color-text-light);">+34 622 483 231</p>
+                    </a>
+                    <a href="https://wa.me/34622483231" target="_blank" rel="noopener" class="shortcut-card" style="padding: 25px 20px; border: 1px solid var(--color-border); background-color: var(--color-white); transition: all 0.3s ease; text-decoration: none;">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.8rem; color: #25D366; margin-bottom: 15px; display: block;"></i>
+                        <h4 style="font-size: 1rem; color: var(--color-text); margin-bottom: 5px;" data-i18n="contacto.shortcut_whatsapp">WhatsApp</h4>
+                        <p style="font-size: 0.85rem; color: var(--color-text-light);" data-i18n="contacto.shortcut_whatsapp_text">Mensaje directo</p>
+                    </a>
+                    <a href="mailto:info@xaropinto.com" class="shortcut-card" style="padding: 25px 20px; border: 1px solid var(--color-border); background-color: var(--color-white); transition: all 0.3s ease; text-decoration: none;">
+                        <i class="fa-solid fa-envelope" style="font-size: 1.8rem; color: var(--color-primary); margin-bottom: 15px; display: block;"></i>
+                        <h4 style="font-size: 1rem; color: var(--color-text); margin-bottom: 5px;" data-i18n="contacto.shortcut_email">Email</h4>
+                        <p style="font-size: 0.85rem; color: var(--color-text-light);">info@xaropinto.com</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="assets/logo.png" alt="Xaro Pinto Logo" class="footer-logo">
+                    <p class="footer-brand-desc" style="margin-top: 15px; color: var(--color-text-light); font-size: 0.9rem;" data-i18n="footer.desc">Tu asesora inmobiliaria local de total confianza en Pego y toda la comarca de la Marina Alta.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4 style="margin-bottom: 15px; font-family: var(--font-headings); font-weight: 600;" data-i18n="footer.nav_title">Navegación</h4>
+                    <ul>
+                        <li style="margin-bottom: 8px;"><a href="index.html" data-i18n="nav.inicio">Inicio</a></li>
+                        <li style="margin-bottom: 8px;"><a href="propiedades.html" data-i18n="nav.propiedades">Propiedades</a></li>
+                        <li style="margin-bottom: 8px;"><a href="index.html#quienes-somos" data-i18n="nav.conocenos">Conócenos</a></li>
+                        <li style="margin-bottom: 8px;"><a href="index.html#servicios" data-i18n="nav.servicios">Servicios</a></li>
+                        <li style="margin-bottom: 8px;"><a href="contacto.html" data-i18n="nav.contactar">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4 style="margin-bottom: 15px; font-family: var(--font-headings); font-weight: 600;" data-i18n="footer.contact_title">Visítanos</h4>
+                    <p style="margin-bottom: 8px;"><i class="fa-solid fa-phone" style="width: 20px; color: var(--color-primary);"></i> +34 622 483 231</p>
+                    <p style="margin-bottom: 8px;"><i class="fa-solid fa-envelope" style="width: 20px; color: var(--color-primary);"></i> info@xaropinto.com</p>
+                    <p style="margin-bottom: 8px;"><i class="fa-solid fa-location-dot" style="width: 20px; color: var(--color-primary);"></i> C/ Major, 16, 4º, 10ª, Pego (Alicante)</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom" style="margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--color-border); text-align: center; font-size: 0.8rem; color: var(--color-text-light);">
+                <p data-i18n="footer.copyright">&copy; 2026 Xaro Pinto Inmobiliaria. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main Javascript -->
+    <script src="i18n.js"></script>
+    <script>i18n.init();</script>
+    <script src="app.js?v=2"></script>
+    <script>
+        // Check if there's a URL parameter to auto-select interest
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if(params.has('ref')) {
+                const messageBox = document.getElementById('form-message');
+                messageBox.value = 'Hola, estoy interesado en la propiedad Ref. ' + params.get('ref') + '.\nMe gustaría recibir más información.';
+                document.getElementById('form-interest').value = 'buy';
+            } else if(params.has('asunto')) {
+                const interestSelect = document.getElementById('form-interest');
+                if(Array.from(interestSelect.options).some(opt => opt.value === params.get('asunto'))) {
+                    interestSelect.value = params.get('asunto');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
